@@ -6,6 +6,13 @@ import ProductForm from "./components/ProductForm";
 export default function App() {
   // Lưu danh sách sản phẩm
   const [product, setProduct] = useState([]);
+
+  // Lưu sản phẩm đang được sửa
+  const [editingProduct, setEditingProduct] = useState(null);
+
+// Điều khiển việc hiển thị form
+  const [showForm, setShowForm] = useState(false);
+
   
   // Lấy danh sách từ API
   const getProduct = async () => {
@@ -27,12 +34,7 @@ export default function App() {
     setEditingProduct(null);
     setShowForm(true);
   };
-  // Điều khiển việc hiển thị form
-  const [showForm, setShowForm] = useState(false);
-
-  // Lưu sản phẩm đang được sửa
-  const [editingProduct, setEditingProduct] = useState(null);
-
+  
 
   // Xử lý khi nhấn nút Sửa
   // Mở form sửa sản phẩm
